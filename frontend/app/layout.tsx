@@ -1,7 +1,8 @@
 import { Metadata } from 'next';
 import './ui/globals.css';
 import { ApolloClientProvider } from './lib/graphql/ApolloClientProvider';
-import NavigationTracker from './ui/NavigationTracker';
+import NavigationTracker from './ui/NavigationTracker'
+import SessionProvider from "./providers";
 
 export const metadata: Metadata = {
     title: {
@@ -20,7 +21,9 @@ export default function RootLayout({
             <body> 
                 <NavigationTracker />
                 <ApolloClientProvider>
-                    {children}
+                    <SessionProvider>
+                        {children}
+                    </SessionProvider>
                 </ApolloClientProvider>
             </body>
         </html>
