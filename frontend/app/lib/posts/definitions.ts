@@ -107,9 +107,31 @@ const CREATE_POST = gql`
     }
 `;
 
+const DELETE_POST = gql`
+    mutation DeletePost(
+        $postId: ID!
+    ) {
+        deletePost(id: $postId)
+    }
+`;
+
+const UPDATE_POST = gql`
+    mutation UpdatePost(
+        $postId: ID!,
+        $content: String!
+    ) {
+        updatePost(id: $postId, content: $content) {
+            id
+            content
+        }
+    }
+`;
+
 
 export default {
     GET_POSTS,
     GET_POST,
-    CREATE_POST
+    CREATE_POST,
+    DELETE_POST,
+    UPDATE_POST
 };
