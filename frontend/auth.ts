@@ -2,7 +2,6 @@ import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 
 import { signInSchema } from "@/app/lib/zod";
-import { saltAndHashPassword } from "@/app/lib/utils";
 
 // GraphQL
 import { getClient } from "./app/lib/graphql/ApolloClient";
@@ -45,10 +44,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         Credentials({
             name: "Credentials",
             credentials: {
-                username: {
-                    type: "string",
-                    label: "Username",
-                },
                 email: {
                     type: "email",
                     label: "Email",
@@ -61,10 +56,10 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             authorize: async (credentials, _request) => {
                 try {
                     //  Throw error if no credentials
-                    if (!credentials.email || !credentials.password || !credentials.username) throw new Error();
+                    if (!credentials.email || !credentials.password ) throw new Error();
 
                     //  Parse credentials
-                    const { email, username, password } = await signInSchema.parseAsync(credentials);
+                    const { email, password } = await signInSchema.parseAsync(credentials);
 
                     //  Validate user in backend backend
                     const user = await validateUser(email, password);

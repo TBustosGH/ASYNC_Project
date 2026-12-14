@@ -14,14 +14,12 @@ const labelClass: string = "p-2 flex flex-col justify-items-center w-full font-s
 const inputClass: string = "p-3 m-3 ml-auto mr-auto bg-gray-600 rounded hover:border-blue-300 border border-transparent w-full font-normal text-base";
 
 export default function LoginForm() {
-    const [username, setUsername] = useState<string>("");
     const [email, setEmail] = useState<string>("");
     const [password, setPassword] = useState<string>("");
 
     const credentialsAction = (e: React.SyntheticEvent) => {
         e.preventDefault();
         signIn("credentials", {
-            username,
             email,
             password,
             redirect: true,
@@ -50,24 +48,7 @@ export default function LoginForm() {
                         Login
                     </h2>
                 </div>
-
-                {/* USERNAME INPUT */}
-                <label 
-                    htmlFor="credentials-username"
-                    className={labelClass}
-                >
-                    <p>Username</p>
-                    <input 
-                        type="text"
-                        id="credentials-username"
-                        name="username"
-                        placeholder="John Doe"
-                        value={username}
-                        onChange={(event) => setUsername(event.currentTarget.value)}
-                        required
-                        className={inputClass}
-                    />
-                </label>
+                
                 {/* EMAIL INPUT */}
                 <label 
                     htmlFor="credentials-email"
@@ -85,7 +66,7 @@ export default function LoginForm() {
                         className={inputClass}
                     />
                 </label>
-
+                {/* PASSWORD INPUT */}
                 <label 
                     htmlFor="credentials-password"
                     className={labelClass}
