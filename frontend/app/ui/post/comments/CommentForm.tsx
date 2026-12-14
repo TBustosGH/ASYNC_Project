@@ -6,8 +6,8 @@ import { refreshPage } from "@/app/lib/actions";
 import { useMutation } from "@apollo/client/react";
 import definitions from "@/app/lib/comments/definitions";
 // Components
-import UserIcon from "../UserIcon";
-import { AutoResizeTextarea } from "../AutoResizeTextarea";
+import UserIcon from "@/app/ui/UserIcon";
+import { AutoResizeTextarea } from "@/app/ui/AutoResizeTextarea";
 
 
 

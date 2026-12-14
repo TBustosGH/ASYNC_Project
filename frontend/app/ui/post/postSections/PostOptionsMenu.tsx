@@ -4,7 +4,7 @@ import {
     useState, useTransition
 } from "react";
 import { redirect } from "next/navigation";
-import type { typePost } from "../../lib/definitions";
+import type { typePost } from "../../../lib/definitions";
 import { useSession } from "next-auth/react";
 import { deletePost } from "@/app/lib/posts/utils";
 
@@ -67,7 +67,7 @@ export default function PostOptionsMenu({ post }: PostOptionsMenuProps) {
                 <div 
                     role="menu" 
                     aria-label="Post options menu"
-                    className="flex flex-col bg-gray-800 pt-2 pb-2 rounded absolute"
+                    className="flex flex-col bg-gray-800 text-white pt-2 pb-2 rounded absolute"
                     onClick={(e) => e.stopPropagation()}
                 >
                     {optionsMenu.map((option, index) => (

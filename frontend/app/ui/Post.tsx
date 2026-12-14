@@ -10,12 +10,11 @@ import {
     UserCircleIcon
 } from "@heroicons/react/24/outline";
 import { parseDateTime } from "@/app/lib/utils";
-import PostOptionsMenu from "./post/PostOptionsMenu";
+import PostOptionsMenu from "./post/postSections/PostOptionsMenu";
 
 type PostProps = {
     post: typePost;
 };
-
 
 const Post =  ({ post }: PostProps) => {
     const uploadedDateTime = parseDateTime(post.createdAt);
@@ -56,15 +55,15 @@ const Post =  ({ post }: PostProps) => {
             </div>
 
             {/* POST CONTENT */}
-                <div>
-                    <div className="justify-left block mb-8 ml-2 mr-2 mt-1 md:ml-15">
-                        <p className="text-xl">{post.content}</p>
-                    </div>
-
-                    <div className="jusity-end">
-                        <p>{uploadedDateTime}</p>
-                    </div>
+            <div>
+                <div className="justify-left block mb-8 ml-2 mr-2 mt-1 md:ml-15">
+                    <p className="text-xl">{post.content}</p>
                 </div>
+
+                <div className="jusity-end">
+                    <p>{uploadedDateTime}</p>
+                </div>
+            </div>
         </div>
     );
 };

@@ -11,9 +11,9 @@ import { notFound } from "next/navigation";
 import { auth } from "@/auth";
 
 import UpsideNav from "@/app/ui/post/UpsideNav";
-import SinglePost from "./SinglePost";
-import CommentForm from "./CommentForm";
-import Comments from "./Comments";
+import SinglePost from "@/app/ui/post/SinglePost";
+import CommentForm from "@/app/ui/post/comments/CommentForm";
+import Comments from "@/app/ui/post/comments/Comments";
 
 type BigPostProps = {
     postId: number
