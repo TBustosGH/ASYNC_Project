@@ -80,7 +80,26 @@ export interface UserForAuthenticationData {
     backendToken: string;
 };
 
+const CREATE_USER = gql`
+    mutation createUser(
+        $username: String!,
+        $email: String!,
+        $passwordHash: String!,
+        $name: String!
+    ) {
+        createUser(
+            username: $username,
+            email: $email,
+            passwordHash: $passwordHash,
+            name: $name
+        ) {
+            id    
+        }
+    }
+`;
+
 export default {
     GET_USER,
-    VALIDATE_USER_IN_BACKEND
+    VALIDATE_USER_IN_BACKEND,
+    CREATE_USER
 };

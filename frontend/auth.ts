@@ -64,7 +64,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                     //  Validate user in backend backend
                     const user = await validateUser(email, password);
                     if (!user) throw new Error("Cannot find user");
-                    console.log(user);
                     //  Return user data
                     return user;
                 } catch (error) {

@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 
+import { saltAndHashPassword } from "@/app/lib/utils";
+import { createUser } from "@/app/lib/users/utils";
+import { redirect } from "next/navigation";
 // Components
 import Link from "next/link";
 import BackButton from "@/app/ui/BackButton";
@@ -24,6 +27,7 @@ export default function CreateAccountForm() {
             id: "username",
             placeholder: "Enter your username",
             value: username,
+            minLength: 0,
             onChange: (e: React.ChangeEvent<HTMLInputElement>) => setUsername(e.target.value),
         },
         {
@@ -32,6 +36,7 @@ export default function CreateAccountForm() {
             id: "name",
             placeholder: "Enter your name",
             value: name,
+            minLength: 0,
             onChange: (e: React.ChangeEvent<HTMLInputElement>) => setName(e.target.value),
         },
         {
@@ -40,6 +45,7 @@ export default function CreateAccountForm() {
             id: "email",
             placeholder: "Enter your email",
             value: email,
+            minLength: 0,
             onChange: (e: React.ChangeEvent<HTMLInputElement>) => setEmail(e.target.value),
         },
         {
@@ -48,6 +54,7 @@ export default function CreateAccountForm() {
             id: "password",
             placeholder: "Enter your password",
             value: password,
+            minLength: 3,
             onChange: (e: React.ChangeEvent<HTMLInputElement>) => setPassword(e.target.value),
         },
         {
@@ -56,18 +63,27 @@ export default function CreateAccountForm() {
             id: "confirmPassword",
             placeholder: "Confirm your password",
             value: confirmPassword,
+            minLength: 3,
             onChange: (e: React.ChangeEvent<HTMLInputElement>) => setConfirmPassword(e.target.value),
         }
     ];
 
-    const handleSubmit = (e: React.SyntheticEvent) => {
+    const handleSubmit = async (e: React.SyntheticEvent) => {
         e.preventDefault();
         if (password !== confirmPassword) {
             alert("Passwords do not match!");
             return;
         }
 
+        const pwHash = await saltAndHashPassword(password);
+        const userId = await createUser(username, email, pwHash, name);
+
+        if (userId) {
+            alert("An error occurred while creating the account. Please try again.");
+            return;
+        }
         
+        redirect("/signIn");
     }
 
     return (
@@ -107,6 +123,7 @@ export default function CreateAccountForm() {
                             value={input.value}
                             onChange={input.onChange}
                             required
+                            minLength={input.minLength}
                             className="p-3 m-3 ml-auto mr-auto bg-gray-600 rounded hover:border-blue-300 border border-transparent w-full font-normal text-base"
                         />
                     </label>
@@ -128,7 +145,7 @@ export default function CreateAccountForm() {
 
                 <input 
                     type="submit"
-                    disabled={password !== confirmPassword}
+                    disabled={password !== confirmPassword || password.length < 3 || confirmPassword.length < 3}
                     className="p-3 m-3 ml-auto mr-auto bg-gray-600 rounded hover:border-blue-300 hover:bg-gray-500 border border-transparent w-50 font-extrabold"
                 />
             </form>
